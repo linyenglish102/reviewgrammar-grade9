@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRAMMAR REVIEW TEST – GRADE 9</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1e3a8a;
+            --bg: #f8f9fa;
+            --card-bg: #ffffff;
+            --text: #1f2937;
+            --border: #e5e7eb;
+            --correct: #16a34a;
+            --incorrect: #dc2626;
+            --explain-bg: #eff6ff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        header {
+            text-align: center;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+            font-size: 24px;
+        }
+
+        .meta-info {
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        .student-info {
+            background-color: var(--explain-bg);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            border: 1px solid #bfdbfe;
+        }
+
+        .student-info label {
+            font-weight: bold;
+            color: var(--primary-dark);
+        }
+
+        .student-info input {
+            width: calc(100% - 20px);
+            padding: 10px;
+            margin-top: 8px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        #score-board {
+            display: none;
+            background-color: #dbeafe;
+            border: 2px solid var(--primary);
+            color: var(--primary-dark);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            color: var(--primary-dark);
+            border-left: 4px solid var(--primary);
+            padding-left: 10px;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            font-size: 18px;
+            text-transform: uppercase;
+        }
+
+        .question-card {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            background-color: #fff;
+        }
+
+        .q-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .options label {
+            display: block;
+            margin: 8px 0;
+            cursor: pointer;
+        }
+
+        .options input[type="radio"] {
+            margin-right: 10px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            max-width: 400px;
+            padding: 8px 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            font-size: 15px;
+            box-sizing: border-box;
+        }
+
+        .explanation {
+            display: none;
+            margin-top: 12px;
+            padding: 12px 15px;
+            background-color: var(--explain-bg);
+            border-left: 4px solid var(--primary);
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .explanation p {
+            margin: 4px 0;
+        }
+
+        .status {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .status.correct { color: var(--correct); }
+        .status.incorrect { color: var(--incorrect); }
+
+        .btn-submit {
+            display: block;
+            width: 100%;
+            max-width: 300px;
+            margin: 30px auto 10px;
+            padding: 12px 20px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: var(--primary-dark);
+        }
+
+        .error-msg {
+            color: var(--incorrect);
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>GRAMMAR REVIEW TEST – GRADE 9</h1>
+        <div class="meta-info">Entrance Examination Preparation | Time allowed: 45 minutes | 50 Questions</div>
+    </header>
+
+    <div class="student-info">
+        <label for="student-name">Họ và tên học sinh (*):</label>
+        <input type="text" id="student-name" placeholder="Nhập đầy đủ họ và tên trước khi làm bài...">
+    </div>
+
+    <div id="score-board"></div>
+    <div id="error-msg" class="error-msg">Vui lòng nhập Họ và tên trước khi nộp bài!</div>
+
+    <form id="test-form">
+        <div id="questions-container"></div>
+        <button type="button" class="btn-submit" onclick="submitTest()">NỘP BÀI VÀ XEM KẾT QUẢ</button>
+    </form>
+</div>
+
+<script>
+const quizData = [
+    // PART I
+    { id: 1, section: "PART I. GIVE THE CORRECT FORM OF THE VERBS IN BRACKETS", type: "fill", text: "The school library usually (provide) __________ students with a quiet place to study and conduct research.", correctAnswers: ["provides"], exp: { ans: "provides", signal: "usually → diễn tả thói quen hoặc hoạt động thường xuyên.", rule: "Thì Hiện tại đơn.", formula: "S + V(s/es).", trap: "Chủ ngữ The school library là danh từ số ít nên động từ phải thêm -s.", trans: "Thư viện trường thường cung cấp cho học sinh một nơi yên tĩnh để học tập và nghiên cứu." } },
+    { id: 2, section: "PART I. GIVE THE CORRECT FORM OF THE VERBS IN BRACKETS", type: "fill", text: "Be quiet! The students (take) __________ an important examination in the next room.", correctAnswers: ["are taking"], exp: { ans: "are taking", signal: "Be quiet! cho thấy hoạt động đang diễn ra tại thời điểm nói.", rule: "Thì Hiện tại tiếp diễn.", formula: "S + am/is/are + V-ing.", trap: "Không chọn take vì hành động đang xảy ra ngay lúc nói.", trans: "Hãy yên lặng! Các học sinh đang làm một bài kiểm tra quan trọng ở phòng bên cạnh." } },
+    { id: 3, section: "PART I. GIVE THE CORRECT FORM OF THE VERBS IN BRACKETS", type: "fill", text: "The local authorities (launch) __________ a campaign to reduce plastic waste last month.", correctAnswers: ["launched"], exp: { ans: "launched", signal: "last month → thời điểm xác định trong quá khứ.", rule: "Thì Quá khứ đơn.", formula: "S + V2/V-ed.", trap: "Không dùng Hiện tại hoàn thành với last month.", trans: "Chính quyền địa phương đã phát động một chiến dịch giảm rác thải nhựa vào tháng trước." } },
+    { id: 4, section: "PART I. GIVE THE CORRECT FORM OF THE VERBS IN BRACKETS", type: "fill", text: "The research team (already / complete) __________ the survey on students' reading habits.", correctAnswers: ["has already completed"], exp: { ans: "has already completed", signal: "already thường được dùng với thì Hiện tại hoàn thành để diễn tả một việc đã hoàn thành.", rule: "Thì Hiện tại hoàn thành.", formula: "S + has/have + already + V3/ed.", trap: "The research team là chủ ngữ số ít nên dùng has, không dùng have.", trans: "Nhóm nghiên cứu đã hoàn thành khảo sát về thói quen đọc sách của học sinh." } },
+    { id: 5, section: "PART I. GIVE THE CORRECT FORM OF THE VERBS IN BRACKETS", type: "fill", text: "Scientists (develop) __________ several effective methods of protecting endangered species so far.", correctAnswers: ["have developed"], exp: { ans: "have developed", signal: "so far = cho đến nay → dấu hiệu thường gặp của Hiện tại hoàn thành.", rule: "Thì Hiện tại hoàn thành.", formula: "S + have/has + V3/ed.", trap: "Scientists là danh từ số nhiều → dùng have.", trans: "Cho đến nay, các nhà khoa học đã phát triển một số phương pháp hiệu quả để bảo vệ các loài có nguy cơ tuyệt chủng." } },
+    { id: 6, section: "PART I. GIVE THE CORRECT FORM OF THE VERBS IN BRACKETS", type: "fill", text: "The environmental organization (operate) __________ in this region since 2018.", correctAnswers: ["has operated"], exp: { ans: "has operated", signal: "since 2018 → since + mốc thời gian.", rule: "Hiện tại hoàn thành.", formula: "S + has/have + V3/ed.", trap: "Không chọn operated chỉ vì có năm 2018; hoạt động bắt đầu từ năm 2018 và vẫn tiếp diễn.", trans: "Tổ chức môi trường này đã hoạt động ở khu vực này từ năm 2018." } },
+    { id: 7, section: "PART I. GIVE THE CORRECT FORM OF THE VERBS IN BRACKETS", type: "fill", text: "While the volunteers (distribute) __________ food to the residents, a group of students (collect) __________ clothes for families affected by the flood. (Điền dạng: ans1 / ans2)", correctAnswers: ["were distributing / were collecting", "were distributing/were collecting"], exp: { ans: "were distributing / were collecting", signal: "while + hai hành động cùng đang diễn ra tại một thời điểm trong quá khứ.", rule: "Thì Quá khứ tiếp diễn.", formula: "S + was/were + V-ing.", trap: "Không cần dùng Quá khứ đơn cho cả hai động từ vì câu nhấn mạnh hai hoạt động đang diễn ra đồng thời.", trans: "Trong khi các tình nguyện viên đang phân phát thực phẩm cho người dân, một nhóm học sinh đang quyên góp quần áo cho những gia đình bị ảnh hưởng bởi lũ lụt." } },
+    { id: 8, section: "PART I. GIVE THE CORRECT FORM OF THE VERBS IN BRACKETS", type: "fill", text: "Look at the dark clouds above the mountains! The weather (change) __________ soon.", correctAnswers: ["is going to change"], exp: { ans: "is going to change", signal: "Có bằng chứng rõ ràng ở hiện tại: Look at the dark clouds!", rule: "Be going to dùng để dự đoán dựa trên bằng chứng hiện tại.", formula: "S + am/is/are + going to + V.", trap: "Không dùng will going to change.", trans: "Nhìn những đám mây đen phía trên núi kìa! Thời tiết sắp thay đổi." } },
+    { id: 9, section: "PART I. GIVE THE CORRECT FORM OF THE VERBS IN BRACKETS", type: "fill", text: "Our science club usually (organize) __________ environmental projects, but this week its members (prepare) __________ for a regional science competition. (Điền dạng: ans1 / ans2)", correctAnswers: ["organizes / are preparing", "organizes/are preparing"], exp: { ans: "organizes / are preparing", signal: "usually → thói quen; this week → hoạt động đang diễn ra trong khoảng thời gian hiện tại.", rule: "Phân biệt Hiện tại đơn và Hiện tại tiếp diễn.", formula: "S + V(s/es) / S + am/is/are + V-ing.", trap: "Không chia cả hai động từ ở cùng một thì.", trans: "Câu lạc bộ khoa học của chúng tôi thường tổ chức các dự án môi trường, nhưng tuần này các thành viên đang chuẩn bị cho một cuộc thi khoa học cấp khu vực." } },
+    { id: 10, section: "PART I. GIVE THE CORRECT FORM OF THE VERBS IN BRACKETS", type: "fill", text: "When the principal entered the laboratory, the students (conduct) __________ an experiment on water pollution.", correctAnswers: ["were conducting"], exp: { ans: "were conducting", signal: "the principal entered là hành động ngắn xảy ra trong khi thí nghiệm đang diễn ra.", rule: "Quá khứ tiếp diễn kết hợp Quá khứ đơn.", formula: "S + was/were + V-ing + when + S + V2/V-ed.", trap: "Không chọn conducted nếu muốn nhấn mạnh hành động đang diễn ra tại thời điểm hiệu trưởng bước vào.", trans: "Khi hiệu trưởng bước vào phòng thí nghiệm, học sinh đang tiến hành một thí nghiệm về ô nhiễm nguồn nước." } },
+
+    // PART II
+    { id: 11, section: "PART II. MULTIPLE CHOICE", type: "mcq", text: "Many teenagers _______ online resources to improve their English pronunciation and vocabulary.", options: ["A. uses", "B. use", "C. are using", "D. used"], correctAnswers: ["B"], exp: { ans: "B. use", signal: "Câu diễn tả một thực tế/thói quen chung.", rule: "Hiện tại đơn.", formula: "S + V nguyên mẫu với chủ ngữ số nhiều.", trap: "Teenagers là số nhiều nên không thêm -s vào động từ.", trans: "Nhiều thanh thiếu niên sử dụng các nguồn tài liệu trực tuyến để cải thiện phát âm và từ vựng tiếng Anh." } },
+    { id: 12, section: "PART II. MULTIPLE CHOICE", type: "mcq", text: "At present, the school _______ a new digital learning system for all ninth-grade students.", options: ["A. develops", "B. developed", "C. is developing", "D. has developed"], correctAnswers: ["C"], exp: { ans: "C. is developing", signal: "At present → hành động đang diễn ra ở hiện tại.", rule: "Hiện tại tiếp diễn.", formula: "S + am/is/are + V-ing.", trap: "Không chọn has developed vì câu nhấn mạnh quá trình đang diễn ra.", trans: "Hiện tại, trường đang phát triển một hệ thống học tập số mới cho tất cả học sinh lớp 9." } },
+    { id: 13, section: "PART II. MULTIPLE CHOICE", type: "mcq", text: "The museum _______ an exhibition about traditional Vietnamese crafts two weeks ago.", options: ["A. has opened", "B. opens", "C. opened", "D. is opening"], correctAnswers: ["C"], exp: { ans: "C. opened", signal: "two weeks ago → thời gian xác định trong quá khứ.", rule: "Quá khứ đơn.", formula: "", trap: "Không dùng Hiện tại hoàn thành với ago.", trans: "Bảo tàng đã mở một triển lãm về nghề thủ công truyền thống Việt Nam hai tuần trước." } },
+    { id: 14, section: "PART II. MULTIPLE CHOICE", type: "mcq", text: "My brother _______ at this secondary school since he moved to this city.", options: ["A. studies", "B. studied", "C. has studied", "D. is studying"], correctAnswers: ["C"], exp: { ans: "C. has studied", signal: "since he moved to this city → hành động bắt đầu trong quá khứ và kéo dài đến hiện tại.", rule: "Hiện tại hoàn thành.", formula: "S + has/have + V3.", trap: "since ở đây chỉ mốc bắt đầu, không phải khoảng thời gian.", trans: "Anh trai tôi đã học tại trường THCS này kể từ khi anh ấy chuyển đến thành phố này." } },
+    { id: 15, section: "PART II. MULTIPLE CHOICE", type: "mcq", text: "The number of students participating in environmental activities _______ steadily in recent years.", options: ["A. increases", "B. increased", "C. has increased", "D. is increasing"], correctAnswers: ["C"], exp: { ans: "C. has increased", signal: "in recent years → trong những năm gần đây, kéo dài từ quá khứ đến hiện tại.", rule: "Hiện tại hoàn thành.", formula: "", trap: "Không chọn increased vì câu không chỉ một thời điểm quá khứ đã kết thúc.", trans: "Số lượng học sinh tham gia các hoạt động môi trường đã tăng đều trong những năm gần đây." } },
+    { id: 16, section: "PART II. MULTIPLE CHOICE", type: "mcq", text: "The school has recently _______ a new policy to reduce unnecessary paper consumption.", options: ["A. introduce", "B. introduced", "C. introducing", "D. introduces"], correctAnswers: ["B"], exp: { ans: "B. introduced", signal: "Cấu trúc has recently + V3.", rule: "Hiện tại hoàn thành.", formula: "has + V3/ed.", trap: "Sau has phải dùng quá khứ phân từ, không dùng động từ nguyên mẫu.", trans: "Gần đây trường đã đưa ra một chính sách mới nhằm giảm việc sử dụng giấy không cần thiết." } },
+    { id: 17, section: "PART II. MULTIPLE CHOICE", type: "mcq", text: "Have you _______ participated in a community service project?", options: ["A. yet", "B. ever", "C. since", "D. for"], correctAnswers: ["B"], exp: { ans: "B. ever", signal: "Câu hỏi về trải nghiệm “đã từng”.", rule: "Hiện tại hoàn thành với ever.", formula: "Have you ever... ?", trap: "yet cũng thường xuất hiện trong câu hỏi nhưng mang nghĩa “đã... chưa”, còn ever nhấn mạnh “đã từng”.", trans: "Bạn đã từng tham gia một dự án phục vụ cộng đồng chưa?" } },
+    { id: 18, section: "PART II. MULTIPLE CHOICE", type: "mcq", text: "The students haven't submitted their research reports _______.", options: ["A. already", "B. ever", "C. yet", "D. since"], correctAnswers: ["C"], exp: { ans: "C. yet", signal: "Câu phủ định mang nghĩa “vẫn chưa”.", rule: "Yet thường đứng cuối câu phủ định hoặc câu hỏi.", formula: "", trap: "already thường dùng trong câu khẳng định.", trans: "Học sinh vẫn chưa nộp báo cáo nghiên cứu." } },
+    { id: 19, section: "PART II. MULTIPLE CHOICE", type: "mcq", text: "While the engineers _______ the damaged bridge, several local residents were waiting nearby.", options: ["A. inspected", "B. inspect", "C. were inspecting", "D. have inspected"], correctAnswers: ["C"], exp: { ans: "C. were inspecting", signal: "while giới thiệu hành động đang diễn ra trong quá khứ.", rule: "Quá khứ tiếp diễn.", formula: "S + was/were + V-ing.", trap: "inspect là hiện tại đơn, không phù hợp với bối cảnh quá khứ.", trans: "Trong khi các kỹ sư đang kiểm tra cây cầu bị hư hại, một số người dân địa phương đang chờ gần đó." } },
+    { id: 20, section: "PART II. MULTIPLE CHOICE", type: "mcq", text: "When the fire alarm suddenly _______ , the students _______ the emergency instructions.", options: ["A. rang / followed", "B. was ringing / followed", "C. rang / were following", "D. was ringing / were following"], correctAnswers: ["C"], exp: { ans: "C. rang / were following", signal: "rang là hành động xảy ra đột ngột; were following là hành động đang diễn ra.", rule: "Quá khứ đơn + Quá khứ tiếp diễn.", formula: "When + S + V2, S + was/were + V-ing.", trap: "Không dùng was ringing cho hành động tiếng chuông xảy ra tại một thời điểm cụ thể.", trans: "Khi chuông báo cháy bất ngờ reo, các học sinh đang làm theo hướng dẫn khẩn cấp." } },
+    { id: 21, section: "PART II. MULTIPLE CHOICE", type: "mcq", text: "I _______ three books about climate change so far, and I have found them extremely informative.", options: ["A. read", "B. am reading", "C. have read", "D. was reading"], correctAnswers: ["C"], exp: { ans: "C. have read", signal: "so far → cho đến nay.", rule: "Hiện tại hoàn thành để nói về số lượng sự việc đã hoàn thành cho đến hiện tại.", formula: "", trap: "", trans: "Cho đến nay tôi đã đọc ba cuốn sách về biến đổi khí hậu và thấy chúng cực kỳ bổ ích." } },
+    { id: 22, section: "PART II. MULTIPLE CHOICE", type: "mcq", text: "The students _______ the presentation when the electricity suddenly went out.", options: ["A. prepared", "B. were preparing", "C. have prepared", "D. are preparing"], correctAnswers: ["B"], exp: { ans: "B. were preparing", signal: "Một hành động đang diễn ra thì một sự việc khác xảy ra.", rule: "Quá khứ tiếp diễn + Quá khứ đơn.", formula: "S + was/were + V-ing + when + S + V2/V-ed.", trap: "Không dùng prepared vì cần nhấn mạnh hành động đang diễn ra.", trans: "Các học sinh đang chuẩn bị bài thuyết trình thì điện đột ngột bị mất." } },
+    { id: 23, section: "PART II. MULTIPLE CHOICE", type: "mcq", text: "Which sentence is grammatically correct?", options: ["A. I have completed the project yesterday.", "B. I completed the project yesterday.", "C. I have complete the project yesterday.", "D. I was completed the project yesterday."], correctAnswers: ["B"], exp: { ans: "B. I completed the project yesterday.", signal: "yesterday → Quá khứ đơn.", rule: "Không dùng Hiện tại hoàn thành với thời gian quá khứ xác định.", formula: "", trap: "have completed + yesterday là sự kết hợp sai.", trans: "Tôi đã hoàn thành dự án hôm qua." } },
+    { id: 24, section: "PART II. MULTIPLE CHOICE", type: "mcq", text: "How long _______ your English teacher?", options: ["A. do you know", "B. did you know", "C. have you known", "D. are you knowing"], correctAnswers: ["C"], exp: { ans: "C. have you known", signal: "How long...? hỏi khoảng thời gian kéo dài đến hiện tại.", rule: "Hiện tại hoàn thành.", formula: "", trap: "know là động từ chỉ trạng thái nên không dùng ở dạng tiếp diễn trong cấu trúc này.", trans: "Bạn đã biết giáo viên tiếng Anh của mình được bao lâu rồi?" } },
+    { id: 25, section: "PART II. MULTIPLE CHOICE", type: "mcq", text: "A: “Someone is knocking at the door.”\nB: “Don't worry. I _______ the door.”", options: ["A. open", "B. opened", "C. will open", "D. am opening"], correctAnswers: ["C"], exp: { ans: "C. will open", signal: "Quyết định được đưa ra ngay tại thời điểm nói.", rule: "Tương lai đơn với will.", formula: "S + will + V nguyên mẫu.", trap: "Đây không phải kế hoạch đã được sắp xếp từ trước.", trans: "Có ai đó đang gõ cửa. Đừng lo, tôi sẽ mở cửa." } },
+
+    // PART III
+    { id: 26, section: "PART III. FIND AND CORRECT THE MISTAKE", type: "fill", text: "The school library provide students with access to a wide range of reference materials. (Nhập dạng: sửa_từ -> thành_từ)", correctAnswers: ["provide -> provides", "provide->provides", "provide thành provides"], exp: { ans: "provide → provides", signal: "Câu mô tả hoạt động thường xuyên của thư viện.", rule: "Hiện tại đơn; chủ ngữ The school library là số ít.", formula: "The school library provides students with access to a wide range of reference materials.", trap: "", trans: "Thư viện trường cung cấp cho học sinh nhiều tài liệu tham khảo." } },
+    { id: 27, section: "PART III. FIND AND CORRECT THE MISTAKE", type: "fill", text: "At the moment, researchers conduct an experiment on renewable energy.", correctAnswers: ["conduct -> are conducting", "conduct->are conducting", "conduct thành are conducting"], exp: { ans: "conduct → are conducting", signal: "At the moment → hành động đang diễn ra.", rule: "Hiện tại tiếp diễn.", formula: "At the moment, researchers are conducting an experiment on renewable energy.", trap: "", trans: "Hiện tại, các nhà nghiên cứu đang tiến hành một thí nghiệm về năng lượng tái tạo." } },
+    { id: 28, section: "PART III. FIND AND CORRECT THE MISTAKE", type: "fill", text: "The environmental campaign has started three months ago.", correctAnswers: ["has started -> started", "has started->started", "has started thành started"], exp: { ans: "has started → started", signal: "three months ago → thời điểm xác định trong quá khứ.", rule: "Ago đi với Quá khứ đơn.", formula: "The environmental campaign started three months ago.", trap: "Không dùng Hiện tại hoàn thành với ago.", trans: "Chiến dịch môi trường bắt đầu cách đây ba tháng." } },
+    { id: 29, section: "PART III. FIND AND CORRECT THE MISTAKE", type: "fill", text: "Our school has organized a charity event last Saturday.", correctAnswers: ["has organized -> organized", "has organized->organized", "has organized thành organized"], exp: { ans: "has organized → organized", signal: "last Saturday → thời điểm xác định trong quá khứ.", rule: "Quá khứ đơn.", formula: "Our school organized a charity event last Saturday.", trap: "Không dùng Hiện tại hoàn thành với last Saturday.", trans: "Trường chúng tôi đã tổ chức một sự kiện từ thiện vào thứ Bảy tuần trước." } },
+    { id: 30, section: "PART III. FIND AND CORRECT THE MISTAKE", type: "fill", text: "The researchers have conducted the experiment yesterday.", correctAnswers: ["have conducted -> conducted", "have conducted->conducted", "have conducted thành conducted"], exp: { ans: "have conducted → conducted", signal: "yesterday.", rule: "Quá khứ đơn.", formula: "The researchers conducted the experiment yesterday.", trap: "Hiện tại hoàn thành không đi với thời gian quá khứ xác định.", trans: "Các nhà nghiên cứu đã tiến hành thí nghiệm hôm qua." } },
+    { id: 31, section: "PART III. FIND AND CORRECT THE MISTAKE", type: "fill", text: "While the technician repaired the computer, the students were waiting outside.", correctAnswers: ["repaired -> was repairing", "repaired->was repairing", "repaired thành was repairing"], exp: { ans: "repaired → was repairing", signal: "while giới thiệu hành động đang diễn ra trong quá khứ.", rule: "Quá khứ tiếp diễn.", formula: "While the technician was repairing the computer, the students were waiting outside.", trap: "", trans: "Trong khi kỹ thuật viên đang sửa máy tính, các học sinh đang chờ bên ngoài." } },
+    { id: 32, section: "PART III. FIND AND CORRECT THE MISTAKE", type: "fill", text: "The students were discussing the project when their teacher was entering the classroom.", correctAnswers: ["was entering -> entered", "was entering->entered", "was entering thành entered"], exp: { ans: "was entering → entered", signal: "Một hành động đang diễn ra thì một hành động ngắn xảy ra.", rule: "Quá khứ tiếp diễn + Quá khứ đơn.", formula: "The students were discussing the project when their teacher entered the classroom.", trap: "", trans: "Học sinh đang thảo luận dự án thì giáo viên bước vào lớp." } },
+    { id: 33, section: "PART III. FIND AND CORRECT THE MISTAKE", type: "fill", text: "She has participated in the competition last year.", correctAnswers: ["has participated -> participated", "has participated->participated", "has participated thành participated"], exp: { ans: "has participated → participated", signal: "last year → thời điểm quá khứ xác định.", rule: "Quá khứ đơn.", formula: "She participated in the competition last year.", trap: "Không dùng Hiện tại hoàn thành với last year.", trans: "Cô ấy đã tham gia cuộc thi năm ngoái." } },
+    { id: 34, section: "PART III. FIND AND CORRECT THE MISTAKE", type: "fill", text: "The organization has operated in this area since five years.", correctAnswers: ["since five years -> for five years", "since five years->for five years", "since -> for", "since->for"], exp: { ans: "since five years → for five years", signal: "five years là khoảng thời gian, không phải mốc thời gian.", rule: "since + mốc thời gian, for + khoảng thời gian.", formula: "The organization has operated in this area for five years.", trap: "", trans: "Tổ chức này đã hoạt động ở khu vực này được năm năm." } },
+    { id: 35, section: "PART III. FIND AND CORRECT THE MISTAKE", type: "fill", text: "I have never visited the historical site two years ago.", correctAnswers: ["have never visited -> visited", "have never visited->visited"], exp: { ans: "have never visited → visited", signal: "two years ago xác định rõ thời điểm trong quá khứ.", rule: "Quá khứ đơn.", formula: "I visited the historical site two years ago.", trap: "Never có thể đi với Hiện tại hoàn thành khi nói về trải nghiệm, nhưng không kết hợp với two years ago trong câu này.", trans: "Tôi đã đến địa điểm lịch sử đó hai năm trước." } },
+
+    // PART IV
+    { id: 36, section: "PART IV. REARRANGE THE WORDS TO MAKE COMPLETE SENTENCES", type: "fill", text: "regularly / students / participate / community / in / projects", correctAnswers: ["Students regularly participate in community projects."], exp: { ans: "Students regularly participate in community projects.", signal: "", rule: "Trật tự câu khẳng định ở Hiện tại đơn.", formula: "S + Adv + V + ....", trap: "Trạng từ tần suất regularly thường đứng trước động từ thường.", trans: "Học sinh thường xuyên tham gia các dự án cộng đồng." } },
+    { id: 37, section: "PART IV. REARRANGE THE WORDS TO MAKE COMPLETE SENTENCES", type: "fill", text: "currently / is / a new / the school / developing / learning platform", correctAnswers: ["The school is currently developing a new learning platform."], exp: { ans: "The school is currently developing a new learning platform.", signal: "currently → hành động đang diễn ra.", rule: "Hiện tại tiếp diễn.", formula: "S + is + V-ing.", trap: "", trans: "Hiện tại trường đang phát triển một nền tảng học tập mới." } },
+    { id: 38, section: "PART IV. REARRANGE THE WORDS TO MAKE COMPLETE SENTENCES", type: "fill", text: "for / has / the organization / worked / local communities / many years / with", correctAnswers: ["The organization has worked with local communities for many years."], exp: { ans: "The organization has worked with local communities for many years.", signal: "for many years → khoảng thời gian.", rule: "Hiện tại hoàn thành.", formula: "S + has/have + V3 + for + khoảng thời gian.", trap: "", trans: "Tổ chức này đã làm việc với các cộng đồng địa phương trong nhiều năm." } },
+    { id: 39, section: "PART IV. REARRANGE THE WORDS TO MAKE COMPLETE SENTENCES", type: "fill", text: "when / the students / were discussing / the electricity / the presentation / went out", correctAnswers: ["When the students were discussing the presentation, the electricity went out."], exp: { ans: "When the students were discussing the presentation, the electricity went out.", signal: "", rule: "Quá khứ tiếp diễn + Quá khứ đơn.", formula: "When + S + was/were + V-ing, S + V2/V-ed.", trap: "", trans: "Khi học sinh đang thảo luận về bài thuyết trình, điện bị mất." } },
+    { id: 40, section: "PART IV. REARRANGE THE WORDS TO MAKE COMPLETE SENTENCES", type: "fill", text: "already / has / the research team / completed / the survey", correctAnswers: ["The research team has already completed the survey."], exp: { ans: "The research team has already completed the survey.", signal: "already → hành động đã hoàn thành.", rule: "Hiện tại hoàn thành.", formula: "S + has/have + already + V3.", trap: "", trans: "Nhóm nghiên cứu đã hoàn thành khảo sát rồi." } },
+
+    // PART V
+    { id: 41, section: "PART V. REWRITE THE SENTENCES USING THE WORD GIVEN", type: "fill", text: "The student started learning English five years ago. (FOR)\n→ The student __________________________________________.", correctAnswers: ["has learned English for five years", "has learnt English for five years"], exp: { ans: "The student has learned English for five years.", signal: "five years → khoảng thời gian.", rule: "Hiện tại hoàn thành + for.", formula: "S + has/have + V3 + for + khoảng thời gian.", trap: "Không dùng since five years.", trans: "Học sinh đó đã học tiếng Anh được năm năm." } },
+    { id: 42, section: "PART V. REWRITE THE SENTENCES USING THE WORD GIVEN", type: "fill", text: "The organization began operating in this community in 2018. (SINCE)\n→ The organization __________________________________________.", correctAnswers: ["has operated in this community since 2018"], exp: { ans: "The organization has operated in this community since 2018.", signal: "2018 là mốc thời gian.", rule: "Hiện tại hoàn thành + since.", formula: "S + has/have + V3 + since + mốc thời gian.", trap: "", trans: "Tổ chức này đã hoạt động trong cộng đồng này từ năm 2018." } },
+    { id: 43, section: "PART V. REWRITE THE SENTENCES USING THE WORD GIVEN", type: "fill", text: "This is the first time Mai has participated in a national science competition. (NEVER)\n→ Mai __________________________________________ before.", correctAnswers: ["has never participated in a national science competition"], exp: { ans: "Mai has never participated in a national science competition before.", signal: "the first time → trải nghiệm lần đầu.", rule: "Hiện tại hoàn thành + never...before.", formula: "S + has/have + never + V3 + before.", trap: "Không bỏ trợ động từ has.", trans: "Trước đây Mai chưa bao giờ tham gia một cuộc thi khoa học cấp quốc gia." } },
+    { id: 44, section: "PART V. REWRITE THE SENTENCES USING THE WORD GIVEN", type: "fill", text: "I last attended a community service programme three years ago. (FOR)\n→ I __________________________________________.", correctAnswers: ["haven't attended a community service programme for three years", "have not attended a community service programme for three years"], exp: { ans: "I haven't attended a community service programme for three years.", signal: "three years → khoảng thời gian tính đến hiện tại.", rule: "Hiện tại hoàn thành phủ định + for.", formula: "S + haven't/hasn't + V3 + for + khoảng thời gian.", trap: "Không dùng didn't attend for three years để diễn tả trạng thái kéo dài đến hiện tại.", trans: "Tôi đã không tham gia chương trình phục vụ cộng đồng nào trong ba năm." } },
+    { id: 45, section: "PART V. REWRITE THE SENTENCES USING THE WORD GIVEN", type: "fill", text: "The last time our class visited the science museum was in 2023. (SINCE)\n→ Our class __________________________________________.", correctAnswers: ["hasn't visited the science museum since 2023", "has not visited the science museum since 2023"], exp: { ans: "Our class hasn't visited the science museum since 2023.", signal: "2023 là mốc thời gian.", rule: "Hiện tại hoàn thành phủ định + since.", formula: "S + haven't/hasn't + V3 + since + mốc thời gian.", trap: "", trans: "Lớp chúng tôi chưa đến bảo tàng khoa học kể từ năm 2023." } },
+    { id: 46, section: "PART V. REWRITE THE SENTENCES USING THE WORD GIVEN", type: "fill", text: "The environmental club began organizing recycling activities in 2021. (FOR)\n→ The environmental club __________________________________________.", correctAnswers: ["has organized recycling activities for five years", "has organized recycling activities for 5 years"], exp: { ans: "The environmental club has organized recycling activities for five years.", signal: "Hoạt động bắt đầu trong quá khứ và vẫn tiếp diễn đến hiện tại.", rule: "Hiện tại hoàn thành + for.", formula: "S + has/have + V3 + for + khoảng thời gian.", trap: "Lưu ý: Từ năm 2021 đến năm 2026 là five years. Không dùng since five years.", trans: "Câu lạc bộ môi trường đã tổ chức các hoạt động tái chế được năm năm." } },
+    { id: 47, section: "PART V. REWRITE THE SENTENCES USING THE WORD GIVEN", type: "fill", text: "The students started preparing their presentation thirty minutes ago and they are still doing it.\n→ The students __________________________________________.", correctAnswers: ["are still preparing their presentation"], exp: { ans: "The students are still preparing their presentation.", signal: "are still doing it → hành động vẫn đang diễn ra.", rule: "Hiện tại tiếp diễn.", formula: "S + am/is/are + still + V-ing.", trap: "Không dùng Quá khứ đơn vì hành động chưa kết thúc.", trans: "Các học sinh vẫn đang chuẩn bị bài thuyết trình." } },
+    { id: 48, section: "PART V. REWRITE THE SENTENCES USING THE WORD GIVEN", type: "fill", text: "I last read an article about renewable energy two months ago. (FOR)\n→ I __________________________________________.", correctAnswers: ["haven't read an article about renewable energy for two months", "have not read an article about renewable energy for two months"], exp: { ans: "I haven't read an article about renewable energy for two months.", signal: "two months → khoảng thời gian.", rule: "Hiện tại hoàn thành phủ định + for.", formula: "S + haven't + V3 + for + khoảng thời gian.", trap: "Không dùng since two months.", trans: "Tôi đã không đọc một bài báo về năng lượng tái tạo nào trong hai tháng." } },
+    { id: 49, section: "PART V. REWRITE THE SENTENCES USING THE WORD GIVEN", type: "fill", text: "This is the first time our school has organized such a large charity event. (NEVER)\n→ Our school __________________________________________ before.", correctAnswers: ["has never organized such a large charity event"], exp: { ans: "Our school has never organized such a large charity event before.", signal: "This is the first time... → trải nghiệm lần đầu.", rule: "Hiện tại hoàn thành với never...before.", formula: "S + has/have + never + V3 + before.", trap: "Không dùng never organized mà thiếu has.", trans: "Trước đây trường chúng tôi chưa bao giờ tổ chức một sự kiện từ thiện lớn như vậy." } },
+    { id: 50, section: "PART V. REWRITE THE SENTENCES USING THE WORD GIVEN", type: "fill", text: "The research centre started operating in this area in 2020 and it still operates here. (SINCE)\n→ The research centre __________________________________________.", correctAnswers: ["has operated in this area since 2020"], exp: { ans: "The research centre has operated in this area since 2020.", signal: "in 2020 là mốc bắt đầu và it still operates here cho biết hoạt động vẫn tiếp diễn.", rule: "Hiện tại hoàn thành + since.", formula: "S + has/have + V3 + since + mốc thời gian.", trap: "Không dùng Quá khứ đơn operated vì hoạt động chưa kết thúc.", trans: "Trung tâm nghiên cứu đã hoạt động tại khu vực này từ năm 2020." } }
+];
+
+function renderQuiz() {
+    const container = document.getElementById('questions-container');
+    let currentSection = "";
+
+    quizData.forEach((q) => {
+        if (q.section !== currentSection) {
+            currentSection = q.section;
+            const secTitle = document.createElement('div');
+            secTitle.className = 'section-title';
+            secTitle.innerText = currentSection;
+            container.appendChild(secTitle);
+        }
+
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.id = `q-card-${q.id}`;
+
+        let html = `<div class="q-title">Question ${q.id}: ${q.text.replace(/\n/g, '<br>')}</div>`;
+
+        if (q.type === "mcq") {
+            html += `<div class="options">`;
+            q.options.forEach(opt => {
+                const letter = opt.charAt(0);
+                html += `
+                    <label>
+                        <input type="radio" name="q${q.id}" value="${letter}">
+                        ${opt}
+                    </label>
+                `;
+            });
+            html += `</div>`;
+        } else {
+            html += `
+                <div>
+                    <input type="text" name="q${q.id}" placeholder="Nhập câu trả lời...">
+                </div>
+            `;
+        }
+
+        html += `
+            <div class="explanation" id="exp-${q.id}">
+                <div class="status" id="status-${q.id}"></div>
+                <p><strong>Đáp án đúng:</strong> ${q.exp.ans}</p>
+                ${q.exp.signal ? `<p><strong>Dấu hiệu nhận biết:</strong> ${q.exp.signal}</p>` : ''}
+                ${q.exp.rule ? `<p><strong>Kiến thức áp dụng:</strong> ${q.exp.rule}</p>` : ''}
+                ${q.exp.formula ? `<p><strong>Công thức:</strong> ${q.exp.formula}</p>` : ''}
+                ${q.exp.trap ? `<p><strong>Bẫy cần tránh:</strong> ${q.exp.trap}</p>` : ''}
+                ${q.exp.trans ? `<p><strong>Tạm dịch:</strong> ${q.exp.trans}</p>` : ''}
+            </div>
+        `;
+
+        card.innerHTML = html;
+        container.appendChild(card);
+    });
+}
+
+function normalizeString(str) {
+    if (!str) return "";
+    return str.toString().trim().toLowerCase()
+        .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g, "") // Loại bỏ dấu câu
+        .replace(/\s+/g, " "); // Thu gọn khoảng trắng
+}
+
+function submitTest() {
+    const studentName = document.getElementById('student-name').value.trim();
+    const errorMsg = document.getElementById('error-msg');
+
+    if (!studentName) {
+        errorMsg.style.display = 'block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+    }
+    errorMsg.style.display = 'none';
+
+    let score = 0;
+
+    quizData.forEach(q => {
+        let userAns = "";
+        if (q.type === "mcq") {
+            const selected = document.querySelector(`input[name="q${q.id}"]:checked`);
+            if (selected) userAns = selected.value;
+        } else {
+            const input = document.querySelector(`input[name="q${q.id}"]`);
+            if (input) userAns = input.value;
+        }
+
+        const normalizedUser = normalizeString(userAns);
+        const isCorrect = q.correctAnswers.some(ans => normalizeString(ans) === normalizedUser);
+
+        const statusEl = document.getElementById(`status-${q.id}`);
+        if (isCorrect) {
+            score++;
+            statusEl.className = "status correct";
+            statusEl.innerText = "✓ CHÍNH XÁC";
+        } else {
+            statusEl.className = "status incorrect";
+            statusEl.innerText = `✗ SAI (Bạn chọn/nhập: ${userAns || "Bỏ trống"})`;
+        }
+
+        document.getElementById(`exp-${q.id}`).style.display = 'block';
+    });
+
+    // Khóa form không cho chỉnh sửa
+    const formElements = document.getElementById('test-form').elements;
+    for (let i = 0; i < formElements.length; i++) {
+        formElements[i].disabled = true;
+    }
+    document.getElementById('student-name').disabled = true;
+
+    // Hiển thị điểm số
+    const scoreBoard = document.getElementById('score-board');
+    scoreBoard.style.display = 'block';
+    scoreBoard.innerHTML = `Học sinh: ${studentName}<br>KẾT QUẢ: ${score} / ${quizData.length} ĐIỂM (${(score / quizData.length * 10).toFixed(2)}/10 điểm)`;
+
+    // Cuộn lên đầu trang
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+window.onload = renderQuiz;
+</script>
+
+</body>
+</html>
